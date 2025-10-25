@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>💖 البطيخة الصغننة رينا 🍉</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div id="login-page">
+        <div class="login-box">
+            <h2>رينا بطتي الصغننة حبيبة بابا</h2>
+            <p>بابا عاملك المنصة دي مخصوص ليكي</p>
+            <input type="text" id="username" placeholder="اسم المستخدم" />
+            <input type="password" id="password" placeholder="كلمة السر حاجه مهمه ل حبيبك و بتنسيها" />
+            <button onclick="login()">دخول المنصة </button>
+            <p id="error" class="error"></p>
+        </div>
+    </div>
+
+    <div id="app">
+        <aside id="sidebar">
+            <h2>📚 المحاضرات</h2>
+
+            <div class="lecture" onclick="selectLecture(1)">🎥 المحاضرة الأولى</div>
+            <div class="lecture" onclick="selectLecture(2)">🎥 المحاضرة الثانية</div>
+            <div class="lecture" onclick="selectLecture(3)">🎥 المحاضرة الثالثة</div>
+            <div class="lecture" onclick="selectLecture(4)">🎥 المحاضرة الرابعه</div>
+        </aside>
+
+
+        <main id="main">
+            <header>
+                <h1> منورة يا بطتي </h1>
+            </header>
+
+            <div id="video-area">
+                <iframe id="video-frame" src="" allowfullscreen></iframe>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function login() {
+            const user = document.getElementById("username").value;
+            const pass = document.getElementById("password").value;
+            if (user === "Rina" && pass === "200832") {
+                document.getElementById("login-page").style.display = "none";
+                document.getElementById("app").style.display = "flex";
+            } else {
+                document.getElementById("error").innerText = "❌ اسم المستخدم أو كلمة السر غلط يا رينا";
+            }
+        }
+
+        function selectLecture(num) {
+            let videoUrl = "";
+
+            if (num === 1) {
+                videoUrl = "https://stream.easy-tech.ai/video/get-video/?otp=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwidmlkZW9faWQiOiJjZGQ1ODJjYy01MTg5LTRhZjktYmM1ZC01M2E5YmZjMmVkNWIiLCJleHAiOjE3NjE3NzY4ODEsImlhdCI6MTc2MTM4MzI4MSwiYXVkIjoiaWZyYW1lLXBsYXllciJ9.QEh4Fy7-BRztP6DIz1m9COKQL_1cgBN-vzLFb-9ZcwE&playbackInfo=eyJ2aWRlb19pZCI6ICJjZGQ1ODJjYy01MTg5LTRhZjktYmM1ZC01M2E5YmZjMmVkNWIiLCAibWFuaWZlc3QiOiAiaHR0cHM6Ly9zdHJlYW1pbmcua2hhbGVkLXNha3ItZWR1LmNvbS91cGxvYWRzL2NkZDU4MmNjLTUxODktNGFmOS1iYzVkLTUzYTliZmMyZWQ1Yi9kcm0vbWFuaWZlc3QubXBkIiwgIndpZCI6ICIwMTAyNzkwMDMxOCIsICJsaWNlbnNlX3VybCI6ICJodHRwczovL3N0cmVhbS5lYXN5LXRlY2guYWkvdmlkZW8vbGljZW5zZS8iLCAicG9zdGVyIjogIiIsICJ0aXRsZSI6ICIiLCAid2lkdGgiOiA3MjAsICJoZWlnaHQiOiA0MDV9"; // المحاضرة الأولى
+            }
+            else if (num === 2) {
+                videoUrl = "https://stream.easy-tech.ai/video/get-video/?otp=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwidmlkZW9faWQiOiI1YzcyN2UxZC02MTBhLTQyOTYtOGMzZC1kMTYxNDY4Y2UyN2IiLCJleHAiOjE3NjE3MDMyMTYsImlhdCI6MTc2MTMwOTYxNiwiYXVkIjoiaWZyYW1lLXBsYXllciJ9.wmfPQi3W-Dy6PRTU8YFgoVlBMKiwNDFcuXy8vMhzETk&playbackInfo=eyJ2aWRlb19pZCI6ICI1YzcyN2UxZC02MTBhLTQyOTYtOGMzZC1kMTYxNDY4Y2UyN2IiLCAibWFuaWZlc3QiOiAiaHR0cHM6Ly9zdHJlYW1pbmcua2hhbGVkLXNha3ItZWR1LmNvbS91cGxvYWRzLzVjNzI3ZTFkLTYxMGEtNDI5Ni04YzNkLWQxNjE0NjhjZTI3Yi9kcm0vbWFuaWZlc3QubXBkIiwgIndpZCI6ICIwMTAyNzkwMDMxOCIsICJsaWNlbnNlX3VybCI6ICJodHRwczovL3N0cmVhbS5lYXN5LXRlY2guYWkvdmlkZW8vbGljZW5zZS8iLCAicG9zdGVyIjogIiIsICJ0aXRsZSI6ICIiLCAid2lkdGgiOiA3MjAsICJoZWlnaHQiOiA0MDV9"; // المحاضرة الثانية
+            }
+            else if (num === 3) {
+                videoUrl = "https://stream.easy-tech.ai/video/get-video/?otp=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwidmlkZW9faWQiOiIzYWJhZDE3Mi0xYmYzLTQyMzgtODI5MC1iZmI0YTk5YzJmZjgiLCJleHAiOjE3NjE3NzEwODUsImlhdCI6MTc2MTM3NzQ4NSwiYXVkIjoiaWZyYW1lLXBsYXllciJ9.mnraW5x-vPM-yLWPUrP_SsLQsfpfN-aCgXpTKXViNqQ&playbackInfo=eyJ2aWRlb19pZCI6ICIzYWJhZDE3Mi0xYmYzLTQyMzgtODI5MC1iZmI0YTk5YzJmZjgiLCAibWFuaWZlc3QiOiAiaHR0cHM6Ly9zdHJlYW1pbmcua2hhbGVkLXNha3ItZWR1LmNvbS91cGxvYWRzLzNhYmFkMTcyLTFiZjMtNDIzOC04MjkwLWJmYjRhOTljMmZmOC9kcm0vbWFuaWZlc3QubXBkIiwgIndpZCI6ICIwMTAyNzkwMDMxOCIsICJsaWNlbnNlX3VybCI6ICJodHRwczovL3N0cmVhbS5lYXN5LXRlY2guYWkvdmlkZW8vbGljZW5zZS8iLCAicG9zdGVyIjogIiIsICJ0aXRsZSI6ICIiLCAid2lkdGgiOiA3MjAsICJoZWlnaHQiOiA0MDV9"; // المحاضرة الثالثة
+            }
+
+            else if (num === 4) {
+                videoUrl = "https://stream.easy-tech.ai/video/get-video/?otp=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwidmlkZW9faWQiOiI5NTJlOTBlYi00NDQxLTQwODAtOTczNy04OWQwMjk5MTY1ODIiLCJleHAiOjE3NjE3NzEzMzEsImlhdCI6MTc2MTM3NzczMSwiYXVkIjoiaWZyYW1lLXBsYXllciJ9.EM72KliaYmqe1geZmYVcxz0fnzzlo2qKs-4Lz6ZVW38&playbackInfo=eyJ2aWRlb19pZCI6ICI5NTJlOTBlYi00NDQxLTQwODAtOTczNy04OWQwMjk5MTY1ODIiLCAibWFuaWZlc3QiOiAiaHR0cHM6Ly9zdHJlYW1pbmcua2hhbGVkLXNha3ItZWR1LmNvbS91cGxvYWRzLzk1MmU5MGViLTQ0NDEtNDA4MC05NzM3LTg5ZDAyOTkxNjU4Mi9kcm0vbWFuaWZlc3QubXBkIiwgIndpZCI6ICIwMTAyNzkwMDMxOCIsICJsaWNlbnNlX3VybCI6ICJodHRwczovL3N0cmVhbS5lYXN5LXRlY2guYWkvdmlkZW8vbGljZW5zZS8iLCAicG9zdGVyIjogIiIsICJ0aXRsZSI6ICIiLCAid2lkdGgiOiA3MjAsICJoZWlnaHQiOiA0MDV9"; // المحاضرة الثالثة
+            }
+
+            const proxy = "/proxy?url=" + encodeURIComponent(videoUrl);
+            document.getElementById("video-frame").src = proxy;
+        }
+    </script>
+</body>
+
+</html>
